@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronald Kollar — Music</title>
+<meta name="description" content="Music by Ronald Kollar: the Turbo Summer and Signal Home albums, plus new releases on Aethr Musik.">
+<meta name="theme-color" content="#0b0b10">
+<link rel="canonical" href="https://ronaldkollar.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ronald Kollar">
+<meta property="og:title" content="Ronald Kollar — Music">
+<meta property="og:description" content="Listen to Turbo Summer and Signal Home, and find new releases by Ronald Kollar on Aethr Musik.">
+<meta property="og:url" content="https://ronaldkollar.com/">
+<meta property="og:image" content="https://ronaldkollar.com/img/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Turbo Summer and Signal Home album covers by Ronald Kollar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ralloknor">
+<meta name="twitter:title" content="Ronald Kollar — Music">
+<meta name="twitter:description" content="Listen to Turbo Summer and Signal Home, and find new releases by Ronald Kollar on Aethr Musik.">
+<meta name="twitter:image" content="https://ronaldkollar.com/img/og-preview.jpg">
+<style>
+  :root{
+    --bg:#0b0b10; --card:#14141c; --line:#26263a; --text:#f2f2f5; --muted:#a3a3b5;
+    --accent:#ff7a3d; --accent2:#b46bff; --spotify:#1ed760; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5; min-height:100vh; display:flex; flex-direction:column;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(60% 40% at 15% 0%, rgba(255,122,61,.18), transparent 70%),
+               radial-gradient(50% 40% at 90% 10%, rgba(180,107,255,.16), transparent 70%);
+  }
+  a{color:inherit}
+  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 20px}
+  header.hero{padding:56px 0 28px; text-align:center}
+  .hero h1{
+    margin:0; font-size:clamp(2.4rem,8vw,4.2rem); letter-spacing:-.02em; line-height:1.05; font-weight:800;
+    background:linear-gradient(90deg,#fff 0%,#ffd2bd 55%,#d9b8ff 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{margin:12px 0 0; color:var(--muted); font-size:1.05rem}
+  main{flex:1; padding-bottom:40px}
+  .grid{display:grid; gap:22px; grid-template-columns:1fr}
+  @media (min-width:760px){ .grid{grid-template-columns:1fr 1fr} .card.wide{grid-column:1 / -1} }
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px; display:flex; flex-direction:column; gap:14px;
+  }
+  .cover{display:block; border-radius:12px; overflow:hidden; aspect-ratio:1/1; background:#000}
+  .cover img{display:block; width:100%; height:100%; object-fit:cover}
+  .meta .kicker{margin:0; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  .meta h2{margin:4px 0 2px; font-size:1.6rem; line-height:1.15}
+  .meta .sub{margin:0; color:var(--muted); font-size:.95rem}
+  .links{display:flex; flex-wrap:wrap; gap:10px}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px;
+    text-decoration:none; font-weight:600; font-size:.95rem; border:1px solid var(--line);
+    background:#1c1c27; transition:transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px); border-color:#3a3a55; background:#22222f}
+  .btn:focus-visible,.icon:focus-visible,.cover:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .btn.primary{background:var(--spotify); color:#06150b; border-color:transparent}
+  .btn.primary:hover{background:#2be06f}
+  .btn svg{width:18px; height:18px; flex:none}
+  iframe.embed{display:block; width:100%; border:0; border-radius:12px; margin-top:auto}
+  /* Aethr card */
+  .aethr{
+    display:grid; gap:18px; align-items:center;
+    background:linear-gradient(135deg,#171326 0%,#14141c 60%);
+  }
+  @media (min-width:760px){ .aethr{grid-template-columns:auto 1fr auto; padding:26px} }
+  .aethr .mark{
+    width:84px; height:84px; border-radius:20px; display:grid; place-items:center;
+    background:radial-gradient(circle at 30% 30%, #c79bff, #6b3fd6 70%); color:#fff;
+    font-weight:800; font-size:1.5rem; letter-spacing:.02em;
+  }
+  .aethr .btn.aethr-btn{background:#8b5cf6; border-color:transparent; color:#fff; white-space:nowrap}
+  .aethr .btn.aethr-btn:hover{background:#9d74f8}
+  footer{border-top:1px solid var(--line); padding:26px 0 34px; text-align:center; color:var(--muted); font-size:.92rem}
+  footer .mail{color:var(--text); text-decoration:none; font-weight:600}
+  footer .mail:hover{text-decoration:underline}
+  .social{display:flex; justify-content:center; gap:14px; margin:14px 0}
+  .icon{
+    width:40px; height:40px; border-radius:50%; display:grid; place-items:center;
+    border:1px solid var(--line); background:#16161f; color:#d6d6e0; transition:color .15s, border-color .15s;
+  }
+  .icon:hover{color:#fff; border-color:#44445f}
+  .icon svg{width:19px; height:19px}
+  footer small{display:block; margin-top:6px; opacity:.75}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Ronald Kollar</h1>
+    <p>Music</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <!-- Turbo Summer -->
+    <section class="card" aria-labelledby="ts-title">
+      <a class="cover" href="https://open.spotify.com/album/3GmjZgnYdQU2EGslEHJwVm" target="_blank" rel="noopener" aria-label="Turbo Summer on Spotify">
+        <picture>
+          <source type="image/webp" srcset="img/turbo-summer-400.webp 400w, img/turbo-summer-800.webp 800w" sizes="(min-width:760px) 500px, 92vw">
+          <img src="img/turbo-summer-800.jpg" srcset="img/turbo-summer-400.jpg 400w, img/turbo-summer-800.jpg 800w" sizes="(min-width:760px) 500px, 92vw" width="800" height="800" alt="Turbo Summer album cover" fetchpriority="high">
+        </picture>
+      </a>
+      <div class="meta">
+        <p class="kicker">Album</p>
+        <h2 id="ts-title">Turbo Summer</h2>
+        <p class="sub">14 songs · November 2026</p>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://open.spotify.com/album/3GmjZgnYdQU2EGslEHJwVm" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.36-2.11-10.54-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.49-.59 11.65 1.34.35.22.46.68.25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.54-1.8c4.36-1.32 9.78-.68 13.49 1.6.44.27.58.85.31 1.29zm.13-3.4C15.24 8.3 8.82 8.09 5.1 9.22a1.12 1.12 0 1 1-.65-2.15c4.27-1.3 11.36-1.05 15.85 1.62a1.12 1.12 0 0 1-1.15 1.93z"/></svg>
+          Listen on Spotify
+        </a>
+      </div>
+      <iframe class="embed" title="Turbo Summer on Spotify" src="https://open.spotify.com/embed/album/3GmjZgnYdQU2EGslEHJwVm?theme=0" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </section>
+
+    <!-- Signal Home -->
+    <section class="card" aria-labelledby="sh-title">
+      <a class="cover" href="https://open.spotify.com/album/5ljlhRlVFiT0mLuLzGQexy" target="_blank" rel="noopener" aria-label="Signal Home on Spotify">
+        <picture>
+          <source type="image/webp" srcset="img/signal-home-400.webp 400w, img/signal-home-800.webp 800w" sizes="(min-width:760px) 500px, 92vw">
+          <img src="img/signal-home-800.jpg" srcset="img/signal-home-400.jpg 400w, img/signal-home-800.jpg 800w" sizes="(min-width:760px) 500px, 92vw" width="800" height="800" alt="Signal Home album cover" fetchpriority="high">
+        </picture>
+      </a>
+      <div class="meta">
+        <p class="kicker">Album</p>
+        <h2 id="sh-title">Signal Home</h2>
+        <p class="sub">13 songs · December 4, 2026</p>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://open.spotify.com/album/5ljlhRlVFiT0mLuLzGQexy" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.36-2.11-10.54-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.49-.59 11.65 1.34.35.22.46.68.25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.54-1.8c4.36-1.32 9.78-.68 13.49 1.6.44.27.58.85.31 1.29zm.13-3.4C15.24 8.3 8.82 8.09 5.1 9.22a1.12 1.12 0 1 1-.65-2.15c4.27-1.3 11.36-1.05 15.85 1.62a1.12 1.12 0 0 1-1.15 1.93z"/></svg>
+          Spotify
+        </a>
+        <a class="btn" href="https://music.apple.com/us/album/signal-home/6843225313" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#fa586a" aria-hidden="true"><path d="M17.6 12.7c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.8.9-3.6 2.2-1.5 2.7-.4 6.6 1.1 8.8.7 1.1 1.6 2.3 2.8 2.2 1.1 0 1.5-.7 2.9-.7s1.7.7 2.9.7c1.2 0 2-1.1 2.7-2.1.9-1.2 1.2-2.4 1.2-2.5 0 0-2.4-.9-2.5-3.6zM15.3 6c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1 1.7-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/></svg>
+          Apple Music
+        </a>
+        <a class="btn" href="https://distrokid.com/hyperfollow/ronaldkollar/signal-home" target="_blank" rel="noopener">All stores</a>
+      </div>
+      <iframe class="embed" title="Signal Home on Spotify" src="https://open.spotify.com/embed/album/5ljlhRlVFiT0mLuLzGQexy?theme=0" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </section>
+
+    <!-- Aethr Musik -->
+    <section class="card wide aethr" aria-labelledby="am-title">
+      <div class="mark" aria-hidden="true">Æ</div>
+      <div class="meta">
+        <p class="kicker">New releases</p>
+        <h2 id="am-title">Aethr Musik</h2>
+        <p class="sub">New songs by Ronald Kollar are released exclusively on Aethr Musik.</p>
+      </div>
+      <a class="btn aethr-btn" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener">Visit my Aethr Musik page →</a>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mail" href="mailto:Ron@ronaldkollar.com">Ron@ronaldkollar.com</a>
+    <div class="social">
+      <a class="icon" href="https://x.com/ralloknor" target="_blank" rel="noopener" aria-label="Ronald Kollar on X">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a class="icon" href="https://suno.com/@a311fan" target="_blank" rel="noopener" aria-label="Ronald Kollar on Suno">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+      </a>
+      <a class="icon" href="https://www.youtube.com/@turbo_311" target="_blank" rel="noopener" aria-label="Ron Kollar on YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+      </a>
+    </div>
+    <small>© 2026 Ronald Kollar</small>
+  </div>
+</footer>
+</body>
+</html>
