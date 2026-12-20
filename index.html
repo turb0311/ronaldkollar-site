@@ -25,7 +25,7 @@
 <style>
   :root{
     --bg:#0b0b10; --card:#14141c; --line:#26263a; --text:#f2f2f5; --muted:#a3a3b5;
-    --accent:#ff7a3d; --accent2:#b46bff; --spotify:#1ed760; --radius:18px;
+    --accent:#ff7a3d; --accent2:#b46bff; --violet:#8b5cf6; --spotify:#1ed760; --radius:18px;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -41,50 +41,130 @@
   }
   a{color:inherit}
   .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 20px}
-  header.hero{padding:56px 0 28px; text-align:center}
+  header.hero{padding:56px 0 30px; text-align:center}
   .hero h1{
     margin:0; font-size:clamp(2.4rem,8vw,4.2rem); letter-spacing:-.02em; line-height:1.05; font-weight:800;
     background:linear-gradient(90deg,#fff 0%,#ffd2bd 55%,#d9b8ff 100%);
     -webkit-background-clip:text; background-clip:text; color:transparent;
   }
-  .hero p{margin:12px 0 0; color:var(--muted); font-size:1.05rem}
-  main{flex:1; padding-bottom:40px}
-  .grid{display:grid; gap:22px; grid-template-columns:1fr}
-  @media (min-width:760px){ .grid{grid-template-columns:1fr 1fr} .card.wide{grid-column:1 / -1} }
+  .hero p{margin:12px auto 0; color:var(--muted); font-size:1.05rem; max-width:640px}
+  main{flex:1; padding-bottom:40px; display:flex; flex-direction:column; gap:40px}
   .card{
     background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
     padding:18px; display:flex; flex-direction:column; gap:14px;
   }
-  .cover{display:block; border-radius:12px; overflow:hidden; aspect-ratio:1/1; background:#000}
-  .cover img{display:block; width:100%; height:100%; object-fit:cover}
-  .meta .kicker{margin:0; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
-  .meta h2{margin:4px 0 2px; font-size:1.6rem; line-height:1.15}
-  .meta .sub{margin:0; color:var(--muted); font-size:.95rem}
+  .section-head{display:flex; align-items:baseline; gap:12px; margin:0 0 16px}
+  .section-head h2{margin:0; font-size:1.7rem; line-height:1.15; letter-spacing:-.01em}
+  .section-head .rule{flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent)}
+
+  /* Buttons */
   .links{display:flex; flex-wrap:wrap; gap:10px}
   .btn{
-    display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; border-radius:999px;
     text-decoration:none; font-weight:600; font-size:.95rem; border:1px solid var(--line);
     background:#1c1c27; transition:transform .15s ease, border-color .15s ease, background .15s ease;
   }
   .btn:hover{transform:translateY(-1px); border-color:#3a3a55; background:#22222f}
-  .btn:focus-visible,.icon:focus-visible,.cover:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .btn:focus-visible,.icon:focus-visible,.cover:focus-visible,.track:focus-visible,.seg button:focus-visible,.more:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
   .btn.primary{background:var(--spotify); color:#06150b; border-color:transparent}
   .btn.primary:hover{background:#2be06f}
   .btn svg{width:18px; height:18px; flex:none}
-  iframe.embed{display:block; width:100%; border:0; border-radius:12px; margin-top:auto}
-  /* Aethr card */
+
+  /* Aethr hub */
   .aethr{
-    display:grid; gap:18px; align-items:center;
     background:linear-gradient(135deg,#171326 0%,#14141c 60%);
+    border-color:#2e2746; padding:22px;
   }
-  @media (min-width:760px){ .aethr{grid-template-columns:auto 1fr auto; padding:26px} }
+  .aethr-top{display:grid; gap:18px; align-items:center}
+  @media (min-width:760px){ .aethr{padding:28px} .aethr-top{grid-template-columns:auto 1fr auto} }
   .aethr .mark{
-    width:84px; height:84px; border-radius:20px; display:grid; place-items:center;
+    width:72px; height:72px; border-radius:18px; display:grid; place-items:center;
     background:radial-gradient(circle at 30% 30%, #c79bff, #6b3fd6 70%); color:#fff;
-    font-weight:800; font-size:1.5rem; letter-spacing:.02em;
+    font-weight:800; font-size:1.4rem; letter-spacing:.02em;
+    box-shadow:0 0 0 1px rgba(180,107,255,.35), 0 10px 30px rgba(107,63,214,.35);
   }
-  .aethr .btn.aethr-btn{background:#8b5cf6; border-color:transparent; color:#fff; white-space:nowrap}
-  .aethr .btn.aethr-btn:hover{background:#9d74f8}
+  @media (min-width:760px){ .aethr .mark{width:84px; height:84px; border-radius:20px; font-size:1.5rem} }
+  .aethr .meta .kicker{color:var(--accent2)}
+  .aethr .meta h2{font-size:1.9rem}
+  .aethr-actions{display:flex; flex-wrap:wrap; gap:10px}
+  .btn.aethr-btn{background:var(--violet); border-color:transparent; color:#fff; white-space:nowrap; padding:11px 18px}
+  .btn.aethr-btn:hover{background:#9d74f8}
+  .btn.merch-btn{background:transparent; border-color:rgba(255,122,61,.6); color:#ffb38f; white-space:nowrap; padding:11px 18px}
+  .btn.merch-btn:hover{background:rgba(255,122,61,.12); border-color:var(--accent)}
+
+  .meta .kicker{margin:0; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  .meta h2{margin:4px 0 2px; font-size:1.6rem; line-height:1.15}
+  .meta .sub{margin:0; color:var(--muted); font-size:.95rem}
+
+  /* Track list */
+  .tracks-bar{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+    margin-top:22px; padding-top:20px; border-top:1px solid var(--line);
+  }
+  .tracks-bar h3{margin:0; font-size:1.05rem; font-weight:700; display:flex; align-items:center; gap:8px}
+  .tracks-bar h3 .count{
+    font-size:.75rem; font-weight:700; color:var(--accent2); background:rgba(180,107,255,.12);
+    border:1px solid rgba(180,107,255,.3); padding:1px 8px; border-radius:999px;
+  }
+  .seg{display:inline-flex; padding:3px; border-radius:999px; background:#0f0f17; border:1px solid var(--line)}
+  .seg button{
+    appearance:none; border:0; background:transparent; color:var(--muted); cursor:pointer;
+    font:inherit; font-size:.85rem; font-weight:600; padding:6px 13px; border-radius:999px;
+    transition:background .15s, color .15s;
+  }
+  .seg button:hover{color:var(--text)}
+  .seg button[aria-pressed="true"]{background:#26203a; color:#fff; box-shadow:inset 0 0 0 1px rgba(180,107,255,.45)}
+  ol.tracks{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:2px}
+  ol.tracks li[hidden]{display:none}
+  .track{
+    display:grid; grid-template-columns:28px minmax(0,1fr) auto auto auto; align-items:center; gap:12px;
+    padding:10px 12px; border-radius:12px; text-decoration:none; color:var(--text);
+    transition:background .15s;
+  }
+  .track:hover{background:rgba(255,255,255,.045)}
+  .track .num{color:#6f6f85; font-variant-numeric:tabular-nums; font-size:.88rem; text-align:right}
+  .track .t-title{font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+    @media (max-width:640px){ .track .t-title{white-space:normal; overflow:visible} }
+  .track .genre{
+    font-size:.74rem; color:#c9c9d8; background:#1d1d29; border:1px solid #2b2b3e;
+    padding:2px 9px; border-radius:999px; white-space:nowrap;
+  }
+  .track .dur{color:var(--muted); font-variant-numeric:tabular-nums; font-size:.88rem; min-width:3.2em; text-align:right}
+  .track .badge{
+    font-size:.68rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    padding:2px 8px; border-radius:6px; white-space:nowrap; min-width:70px; text-align:center;
+  }
+  .track .badge.excl{color:#d9b8ff; background:rgba(139,92,246,.16); border:1px solid rgba(139,92,246,.38)}
+  .track .badge.ae{color:#ffb38f; background:rgba(255,122,61,.12); border:1px solid rgba(255,122,61,.38)}
+  .track .sub2{display:none}
+  .more-wrap{display:flex; justify-content:center; margin-top:14px}
+  .more{
+    appearance:none; cursor:pointer; font:inherit; font-weight:600; font-size:.92rem; color:var(--text);
+    padding:9px 18px; border-radius:999px; border:1px solid #3a3358; background:#1a1726;
+    display:inline-flex; align-items:center; gap:8px; transition:background .15s, border-color .15s;
+  }
+  .more:hover{background:#221d33; border-color:#5a4b8a}
+  .more svg{width:16px; height:16px; transition:transform .2s}
+  .more[aria-expanded="true"] svg{transform:rotate(180deg)}
+  @media (max-width:640px){
+    .track{grid-template-columns:24px minmax(0,1fr) auto; grid-template-rows:auto auto; row-gap:2px; column-gap:10px; padding:9px 6px}
+    .track .num{grid-row:1 / span 2}
+    .track .t-title{grid-column:2; grid-row:1}
+    .track .dur{grid-column:3; grid-row:1}
+    .track .genre,.track .badge{display:none}
+    .track .sub2{display:flex; grid-column:2 / span 2; grid-row:2; align-items:center; gap:6px; font-size:.78rem; color:var(--muted); min-width:0}
+    .track .sub2 .ex{color:#d9b8ff; font-weight:600}
+    .track .sub2 .ae{color:#ffb38f; font-weight:600}
+    .track .sub2 .dot{opacity:.6}
+  }
+
+  /* Albums */
+  .grid{display:grid; gap:22px; grid-template-columns:1fr}
+  @media (min-width:760px){ .grid{grid-template-columns:1fr 1fr} }
+  .cover{display:block; border-radius:12px; overflow:hidden; aspect-ratio:1/1; background:#000}
+  .cover img{display:block; width:100%; height:100%; object-fit:cover}
+  iframe.embed{display:block; width:100%; border:0; border-radius:12px; margin-top:auto}
+
   footer{border-top:1px solid var(--line); padding:26px 0 34px; text-align:center; color:var(--muted); font-size:.92rem}
   footer .mail{color:var(--text); text-decoration:none; font-weight:600}
   footer .mail:hover{text-decoration:underline}
@@ -95,19 +175,100 @@
   }
   .icon:hover{color:#fff; border-color:#44445f}
   .icon svg{width:19px; height:19px}
+  .icon .ae{font-weight:800; font-size:1rem; line-height:1}
   footer small{display:block; margin-top:6px; opacity:.75}
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
     <h1>Ronald Kollar</h1>
-    <p>Music</p>
+    <p>Youngstown, OH · SI-Made Music · Rock, Metal, Reggae, Dark Country, Rap &amp; Bass</p>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="grid">
+
+  <!-- Section 1: Aethr Musik -->
+  <section class="card aethr" aria-labelledby="am-title">
+    <div class="aethr-top">
+      <div class="mark" aria-hidden="true">Æ</div>
+      <div class="meta">
+        <p class="kicker">Featured · Aethr Musik</p>
+        <h2 id="am-title">Aethr Musik</h2>
+        <p class="sub">34 tracks streaming on Aethr Musik — plus the official 10-item merch table.</p>
+      </div>
+      <div class="aethr-actions">
+        <a class="btn aethr-btn" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.7-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>
+          Listen on Aethr Musik
+        </a>
+        <a class="btn merch-btn" href="https://aethrmusik.com/merch/turb0311" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Shop Merch Table
+        </a>
+      </div>
+    </div>
+
+    <div class="tracks-bar">
+      <h3 id="tracks-title">Track listing <span class="count">34 tracks</span></h3>
+      <div class="seg" role="group" aria-label="Sort tracks">
+        <button type="button" id="sort-new" aria-pressed="true">Newest</button>
+        <button type="button" id="sort-top" aria-pressed="false">Top Played</button>
+      </div>
+    </div>
+    <ol class="tracks" id="track-list" aria-labelledby="tracks-title">
+      <li><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">1</span><span class="t-title">Merry Bassmas</span><span class="genre">Dubstep, Christmas</span><span class="dur">3:47</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Dubstep, Christmas</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">2</span><span class="t-title">The Ballad of Buck Fiddy</span><span class="genre">Southern Rock, Storytelling</span><span class="dur">3:58</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Southern Rock, Storytelling</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">3</span><span class="t-title">Reggie &amp; Nina (The Fighting Machine)</span><span class="genre">Industrial Metal, Hard Rock</span><span class="dur">3:50</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Industrial Metal, Hard Rock</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">4</span><span class="t-title">Member of One</span><span class="genre">90s Alternative Rock</span><span class="dur">3:34</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>90s Alternative Rock</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">5</span><span class="t-title">What the Mist Brought</span><span class="genre">Doom Metal, Southern Metal</span><span class="dur">4:30</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Doom Metal, Southern Metal</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">6</span><span class="t-title">Turbo Radio</span><span class="genre">Multi-Genre</span><span class="dur">2:54</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Multi-Genre</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">7</span><span class="t-title">That Spark</span><span class="genre">Hip Hop, Trap</span><span class="dur">2:48</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Hip Hop, Trap</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">8</span><span class="t-title">Odyssey of the Mind</span><span class="genre">Alternative Metal, Hard Rock</span><span class="dur">3:40</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Alternative Metal, Hard Rock</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">9</span><span class="t-title">School for the Third Eye (8D Audio)</span><span class="genre">8D Audio, Space Rock</span><span class="dur">4:52</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>8D Audio, Space Rock</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">10</span><span class="t-title">Off the Dome</span><span class="genre">Hip Hop, Trap</span><span class="dur">2:07</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Hip Hop, Trap</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">11</span><span class="t-title">Black Cube</span><span class="genre">Hard Rock, Prog Metal</span><span class="dur">4:08</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Hard Rock, Prog Metal</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">12</span><span class="t-title">Spectrogram</span><span class="genre">Vocoder, Downtempo</span><span class="dur">3:44</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Vocoder, Downtempo</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">13</span><span class="t-title">Ring the Bells (Tartaria)</span><span class="genre">Orchestral Rock, Epic Rock</span><span class="dur">3:45</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Orchestral Rock, Epic Rock</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">14</span><span class="t-title">Dance Fever 185</span><span class="genre">Electronic, EDM</span><span class="dur">3:47</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Electronic, EDM</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">15</span><span class="t-title">School for the Third Eye</span><span class="genre">Space Rock, Cosmic Chill</span><span class="dur">4:52</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Space Rock, Cosmic Chill</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">16</span><span class="t-title">Porch Light Static</span><span class="genre">Chill, Lo-Fi</span><span class="dur">3:19</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Chill, Lo-Fi</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">17</span><span class="t-title">Bump in the Trunk</span><span class="genre">Bass Music, Rap</span><span class="dur">2:42</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Bass Music, Rap</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">18</span><span class="t-title">The Whole Pumpkin</span><span class="genre">Underground Rap, Boom Bap</span><span class="dur">2:51</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Underground Rap, Boom Bap</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">19</span><span class="t-title">Rinse, Repeat</span><span class="genre">Rock</span><span class="dur">5:22</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Rock</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">20</span><span class="t-title">Untouchable</span><span class="genre">Rock</span><span class="dur">5:30</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Rock</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">21</span><span class="t-title">Frequency Event</span><span class="genre">Electronic, EDM</span><span class="dur">3:59</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Electronic, EDM</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">22</span><span class="t-title">Hustle Pon Di Island</span><span class="genre">Reggae, Roots Rock</span><span class="dur">3:15</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Reggae, Roots Rock</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">23</span><span class="t-title">Targets Locked</span><span class="genre">Rap, Dubstep</span><span class="dur">3:25</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Rap, Dubstep</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">24</span><span class="t-title">Velvet Ornament Waltz</span><span class="genre">Christmas, Jazz</span><span class="dur">3:29</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Christmas, Jazz</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">25</span><span class="t-title">Bring the Heat</span><span class="genre">Dubstep, EDM</span><span class="dur">3:18</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Dubstep, EDM</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">26</span><span class="t-title">Spiraling Downward</span><span class="genre">Bass Music, Dubstep</span><span class="dur">3:44</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Bass Music, Dubstep</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">27</span><span class="t-title">Bassocalypse</span><span class="genre">EDM, Dubstep</span><span class="dur">3:30</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>EDM, Dubstep</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">28</span><span class="t-title">Every Hour I Had</span><span class="genre">Dark Country</span><span class="dur">4:58</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Dark Country</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">29</span><span class="t-title">Pen and Pad</span><span class="genre">Rap, Boom Bap</span><span class="dur">2:45</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Rap, Boom Bap</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">30</span><span class="t-title">Global upgrade</span><span class="genre">Rock, Heavy Rock</span><span class="dur">4:21</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Rock, Heavy Rock</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">31</span><span class="t-title">Snowlight Swing</span><span class="genre">Christmas, Jazz</span><span class="dur">3:29</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Christmas, Jazz</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">32</span><span class="t-title">Old Yuletide Medley</span><span class="genre">Jazz, Ambient</span><span class="dur">3:28</span><span class="badge excl">Exclusive</span><span class="sub2" aria-hidden="true"><span>Jazz, Ambient</span><span class="dot">·</span><span class="ex">Exclusive</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">33</span><span class="t-title">HD Version</span><span class="dur">2:56</span><span class="badge ae">Aethr</span><span class="sub2" aria-hidden="true"><span class="ae">Aethr</span></span></a></li>
+      <li hidden><a class="track" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener"><span class="num">34</span><span class="t-title">Loosh Farm</span><span class="dur">5:09</span><span class="badge ae">Aethr</span><span class="sub2" aria-hidden="true"><span class="ae">Aethr</span></span></a></li>
+    </ol>
+    <div class="more-wrap">
+      <button type="button" class="more" id="show-more" aria-expanded="false" aria-controls="track-list">
+        <span>Show all 34 tracks</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Section 2: Albums -->
+  <section aria-labelledby="albums-title">
+    <div class="section-head">
+      <h2 id="albums-title">Albums</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+    <div class="grid">
 
     <!-- Turbo Summer -->
     <section class="card" aria-labelledby="ts-title">
@@ -158,18 +319,8 @@
       <iframe class="embed" title="Signal Home on Spotify" src="https://open.spotify.com/embed/album/5ljlhRlVFiT0mLuLzGQexy?theme=0" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
     </section>
 
-    <!-- Aethr Musik -->
-    <section class="card wide aethr" aria-labelledby="am-title">
-      <div class="mark" aria-hidden="true">Æ</div>
-      <div class="meta">
-        <p class="kicker">New releases</p>
-        <h2 id="am-title">Aethr Musik</h2>
-        <p class="sub">New songs by Ronald Kollar are released exclusively on Aethr Musik.</p>
-      </div>
-      <a class="btn aethr-btn" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener">Visit my Aethr Musik page →</a>
-    </section>
-
-  </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -185,9 +336,50 @@
       <a class="icon" href="https://www.youtube.com/@turbo_311" target="_blank" rel="noopener" aria-label="Ron Kollar on YouTube">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
       </a>
+      <a class="icon" href="https://aethrmusik.com/artist/turb0311" target="_blank" rel="noopener" aria-label="Ronald Kollar on Aethr Musik">
+        <span class="ae" aria-hidden="true">Æ</span>
+      </a>
     </div>
     <small>© 2026 Ronald Kollar</small>
   </div>
 </footer>
+
+<script>
+(function(){
+  // Plays rank for each track, in newest-release order (1 = most played).
+  var PLAYS = [34,33,32,1,30,24,29,28,17,22,19,27,26,3,25,20,31,10,12,21,7,9,4,5,18,11,14,13,6,16,23,15,8,2];
+  var LIMIT = 10;
+  var list = document.getElementById('track-list');
+  var items = Array.prototype.slice.call(list.children);
+  var btnNew = document.getElementById('sort-new');
+  var btnTop = document.getElementById('sort-top');
+  var more = document.getElementById('show-more');
+  items.forEach(function(li, i){ li.dataset.rel = i + 1; li.dataset.plays = PLAYS[i]; });
+  var expanded = false, mode = 'new';
+
+  function render(){
+    var sorted = items.slice().sort(function(a, b){
+      return mode === 'top' ? a.dataset.plays - b.dataset.plays : a.dataset.rel - b.dataset.rel;
+    });
+    sorted.forEach(function(li, i){
+      list.appendChild(li);
+      li.querySelector('.num').textContent = i + 1;
+      li.hidden = !expanded && i >= LIMIT;
+    });
+    btnNew.setAttribute('aria-pressed', mode === 'new');
+    btnTop.setAttribute('aria-pressed', mode === 'top');
+    more.setAttribute('aria-expanded', expanded);
+    more.querySelector('span').textContent = expanded ? 'Show fewer' : 'Show all ' + items.length + ' tracks';
+  }
+  btnNew.addEventListener('click', function(){ mode = 'new'; render(); });
+  btnTop.addEventListener('click', function(){ mode = 'top'; render(); });
+  more.addEventListener('click', function(){
+    expanded = !expanded;
+    render();
+    if (!expanded) list.scrollIntoView({block:'nearest'});
+  });
+  render();
+})();
+</script>
 </body>
 </html>
