@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#12100e">
+  <meta name="description" content="Old-school MP3 player for songs already saved on this phone.">
+  <title>Cabin Deck</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="deck">
+    <header class="topbar">
+      <h1 class="brand">CABIN DECK<span>Local songs only</span></h1>
+    </header>
+
+    <section class="lcd" aria-live="polite">
+      <div class="art-wrap">
+        <img id="art" class="art hidden" alt="Album art">
+        <div id="art-fallback" class="art-fallback" aria-hidden="true">CD</div>
+      </div>
+      <p id="title" class="title">No song loaded</p>
+      <p id="artist" class="artist">Add songs from Files</p>
+      <p id="album" class="album"></p>
+      <div class="times">
+        <span id="elapsed">0:00</span>
+        <span id="remaining">-0:00</span>
+      </div>
+      <input id="seek" class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+    </section>
+
+    <div class="transport">
+      <button id="prev" type="button" aria-label="Previous">⏮</button>
+      <button id="play" class="play-btn" type="button" aria-label="Play">▶</button>
+      <button id="next" type="button" aria-label="Next">⏭</button>
+    </div>
+
+    <div class="modes">
+      <button id="shuffle" class="mode-btn" type="button" aria-pressed="false">Shuffle off</button>
+      <button id="repeat" class="mode-btn" type="button" aria-pressed="false">Repeat off</button>
+    </div>
+
+    <div class="actions">
+      <button id="add-songs" class="text-btn" type="button">Add Songs</button>
+      <div class="row-2">
+        <button id="add-folder" class="text-btn secondary" type="button">Add Folder</button>
+        <button id="clear" class="text-btn secondary" type="button">Clear List</button>
+      </div>
+    </div>
+
+    <p id="status" class="status" role="status"></p>
+    <p id="storage-note" class="note"></p>
+
+    <details class="help">
+      <summary>How to load songs on iPhone</summary>
+      <ol>
+        <li>Tap <strong>Add Songs</strong>.</li>
+        <li>Tap <strong>Choose Files</strong> or <strong>Browse</strong>.</li>
+        <li>Open the folder that holds the MP3s, often <strong>On My iPhone</strong>.</li>
+        <li>To pick more than one song, tap the <strong>•••</strong> button, tap <strong>Select</strong>, choose the songs, then tap <strong>Open</strong>.</li>
+        <li><strong>Add Folder</strong> loads every song in a folder. That needs iOS 18.4 or later.</li>
+      </ol>
+      <p>This player never uploads songs. It only plays files already on the phone.</p>
+    </details>
+
+    <div class="playlist-head">
+      <h2>PLAYLIST</h2>
+      <span id="count">0 songs</span>
+    </div>
+    <ol id="playlist" class="playlist"></ol>
+    <p id="empty" class="empty">The playlist is empty. Add MP3 or other audio files from the Files app.</p>
+  </main>
+
+  <input id="file-input" class="file-input" type="file" multiple
+    accept=".mp3,.m4a,.m4b,.aac,.wav,.aif,.aiff,.flac,.ogg,.oga,.opus,.mp4,.webm">
+  <input id="folder-input" class="file-input" type="file" multiple webkitdirectory>
+  <audio id="audio" playsinline preload="auto"></audio>
+
+  <script src="tags.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
