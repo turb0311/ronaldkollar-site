@@ -178,6 +178,19 @@
   .icon .ae{font-weight:800; font-size:1rem; line-height:1}
   footer small{display:block; margin-top:6px; opacity:.75}
   @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+
+  .ep-card{grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr); border-color:#2e2746}
+  .ep-card .cover{max-width:280px; width:100%}
+  .ep-content{display:flex; flex-direction:column; gap:14px; justify-content:center; min-width:0}
+  .ep-card .kicker{color:var(--accent2)}
+  .ep-tracks{list-style:none; padding:0; margin:0; border-top:1px solid var(--line)}
+  .ep-tracks li{display:grid; grid-template-columns:24px minmax(0,1fr) auto; gap:8px; padding:8px 0; border-bottom:1px solid var(--line); font-size:.95rem}
+  .ep-tracks .ep-num,.ep-tracks .ep-dur{color:var(--muted); font-variant-numeric:tabular-nums}
+  .ep-card .links{align-self:flex-start}
+  @media (min-width:760px){
+    .ep-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; align-items:center; padding:18px}
+    .ep-card .cover{max-width:none; width:100%; max-width:100%}
+  }
 </style>
 </head>
 <body>
@@ -272,10 +285,37 @@
   <!-- Section 2: Albums -->
   <section aria-labelledby="albums-title">
     <div class="section-head">
-      <h2 id="albums-title">Albums</h2>
+      <h2 id="albums-title">Albums &amp; EPs</h2>
       <span class="rule" aria-hidden="true"></span>
     </div>
     <div class="grid">
+
+    <!-- Before the Light Comes -->
+    <section class="card ep-card" id="before-the-light-comes" aria-labelledby="btlc-title">
+      <a class="cover" href="https://aethrmusik.com/release/before-the-light-comes" target="_blank" rel="noopener" aria-label="Before the Light Comes on Aethr Musik">
+        <picture>
+          <source type="image/webp" srcset="img/before-the-light-comes-400.webp 400w, img/before-the-light-comes-800.webp 800w" sizes="(min-width:760px) 500px, 280px">
+          <img src="img/before-the-light-comes-800.jpg" srcset="img/before-the-light-comes-400.jpg 400w, img/before-the-light-comes-800.jpg 800w" sizes="(min-width:760px) 500px, 280px" width="800" height="800" alt="Before the Light Comes EP cover" loading="lazy">
+        </picture>
+      </a>
+      <div class="ep-content">
+        <div class="meta">
+          <p class="kicker">Latest EP</p>
+          <h2 id="btlc-title">Before the Light Comes</h2>
+          <p class="sub">5 songs · 22:24 · December 27, 2026</p>
+        </div>
+        <div class="links">
+          <a class="btn aethr-btn" href="https://aethrmusik.com/release/before-the-light-comes" target="_blank" rel="noopener">Listen on Aethr Musik</a>
+        </div>
+        <ol class="ep-tracks">
+          <li><span class="ep-num">1</span><span>Before the House Wakes</span><span class="ep-dur">3:42</span></li>
+          <li><span class="ep-num">2</span><span>The Cards Just Didn’t Fall (Acoustic)</span><span class="ep-dur">4:24</span></li>
+          <li><span class="ep-num">3</span><span>Taking the Long Way Round</span><span class="ep-dur">4:22</span></li>
+          <li><span class="ep-num">4</span><span>The Cards Just Didn’t Fall (Rock Version)</span><span class="ep-dur">4:58</span></li>
+          <li><span class="ep-num">5</span><span>Every Hour I Had</span><span class="ep-dur">4:58</span></li>
+        </ol>
+      </div>
+    </section>
 
     <!-- Turbo Summer -->
     <section class="card" aria-labelledby="ts-title">
